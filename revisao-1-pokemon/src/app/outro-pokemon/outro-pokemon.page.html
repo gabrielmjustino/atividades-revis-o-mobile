@@ -5,11 +5,23 @@
 </ion-header>
 
 <ion-content [fullscreen]="true" class="ion-padding">
-  <ion-button expand="block" color="primary" (click)="buscarOutroPokemon()">
+  <ion-button expand="block" [disabled]="carregando" (click)="buscarOutroPokemon()">
     Buscar Outro Pokémon
   </ion-button>
 
-  <ion-card *ngIf="pokemon">
+  <div class="status" *ngIf="carregando">
+    <ion-spinner name="crescent" color="primary"></ion-spinner>
+    <p>Carregando dados do Pokémon...</p>
+  </div>
+
+  <ion-card color="warning" *ngIf="erro && !carregando">
+    <ion-card-content>
+      <ion-icon name="alert-circle-outline"></ion-icon>
+      {{ erro }}
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card *ngIf="pokemon && !carregando">
     <ion-img [src]="pokemon.sprites.front_default" [alt]="pokemon.name"></ion-img>
     <ion-card-header>
       <ion-card-title>{{ pokemon.name }}</ion-card-title>

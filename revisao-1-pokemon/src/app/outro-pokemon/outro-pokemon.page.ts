@@ -9,18 +9,30 @@ import { Pokemon, PokemonService } from '../services/pokemon.service';
 })
 export class OutroPokemonPage {
 
-  // Dados próprios desta tela (independentes da Tela 1)
   pokemon: Pokemon | null = null;
   pesoKg = 0;
+  carregando = false;
+  erro = '';
 
   constructor(private pokemonService: PokemonService) {}
 
   buscarOutroPokemon(): void {
     const id = this.pokemonService.sortearId();
 
-    this.pokemonService.buscarPokemon(id).subscribe((dados) => {
-      this.pokemon = dados;
-      this.pesoKg = this.pokemonService.converterPesoParaKg(dados.weight);
+    this.carregando = true;
+    this.erro = '';
+    this.pokemon = null;
+
+    this.pokemonService.buscarPokemon(id).subscribe({
+      next: (dados) => {
+        this.pokemon = dados;
+        this.pesoKg = this.pokemonService.converterPesoParaKg(dados.weight);
+        this.carregando = false;
+      },
+      error: () => {
+        this.erro = 'Não foi possível carregar o Pokémon. Verifique sua conexão e tente novamente.';
+        this.carregando = false;
+      }
     });
   }
 }
