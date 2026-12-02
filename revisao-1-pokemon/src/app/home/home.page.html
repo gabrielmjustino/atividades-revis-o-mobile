@@ -4,30 +4,38 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true" class="ion-padding">
-  <ion-button expand="block" [disabled]="carregando" (click)="buscarPokemon()">
-    Buscar Pokémon
-  </ion-button>
+<ion-content [fullscreen]="true" class="ion-padding pagina-pokemon">
+  <div class="conteudo">
+    <p class="instrucao">Toque no botão para sortear um Pokémon entre os 100 primeiros.</p>
 
-  <div class="status" *ngIf="carregando">
-    <ion-spinner name="crescent" color="danger"></ion-spinner>
-    <p>Carregando dados do Pokémon...</p>
+    <ion-button class="botao-busca" expand="block" color="danger"
+                [disabled]="carregando" (click)="buscarPokemon()">
+      <ion-icon slot="start" name="shuffle-outline"></ion-icon>
+      Buscar Pokémon
+    </ion-button>
+
+    <div class="status" *ngIf="carregando">
+      <ion-spinner name="crescent" color="danger"></ion-spinner>
+      <p>Carregando dados do Pokémon...</p>
+    </div>
+
+    <ion-card class="card-erro" color="warning" *ngIf="erro && !carregando">
+      <ion-card-content>
+        <ion-icon name="alert-circle-outline"></ion-icon>
+        <span>{{ erro }}</span>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card class="card-pokemon" *ngIf="pokemon && !carregando">
+      <ion-img *ngIf="pokemon.sprites.front_default"
+               [src]="pokemon.sprites.front_default" [alt]="pokemon.name"></ion-img>
+      <ion-card-header>
+        <ion-card-subtitle class="numero">#{{ pokemon.id }}</ion-card-subtitle>
+        <ion-card-title>{{ pokemon.name | titlecase }}</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p class="peso"><strong>Peso:</strong> {{ pesoKg }} kg</p>
+      </ion-card-content>
+    </ion-card>
   </div>
-
-  <ion-card color="warning" *ngIf="erro && !carregando">
-    <ion-card-content>
-      <ion-icon name="alert-circle-outline"></ion-icon>
-      {{ erro }}
-    </ion-card-content>
-  </ion-card>
-
-  <ion-card *ngIf="pokemon && !carregando">
-    <ion-img [src]="pokemon.sprites.front_default" [alt]="pokemon.name"></ion-img>
-    <ion-card-header>
-      <ion-card-title>{{ pokemon.name }}</ion-card-title>
-    </ion-card-header>
-    <ion-card-content>
-      Peso: {{ pesoKg }} kg
-    </ion-card-content>
-  </ion-card>
 </ion-content>
