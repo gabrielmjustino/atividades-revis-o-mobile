@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 
 import { Livro } from '../../models/livro';
 import { LivrosService } from '../../services/livros.service';
@@ -13,10 +13,16 @@ import { LivrosService } from '../../services/livros.service';
 export class ListaLivrosComponent {
 
   @Input() livros: Livro[] = [];
+  @Input() selecionado: Livro | null = null;
+  @Output() selecionar = new EventEmitter<Livro>();
 
   constructor(private livrosService: LivrosService) {}
 
   ano(livro: Livro): string {
     return this.livrosService.extrairAno(livro.releaseDate);
+  }
+
+  aoTocar(livro: Livro): void {
+    this.selecionar.emit(livro);
   }
 }

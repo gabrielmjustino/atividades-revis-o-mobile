@@ -9,5 +9,11 @@
     Buscar Livros
   </ion-button>
 
-  <app-lista-livros *ngIf="livros.length > 0" [livros]="livros"></app-lista-livros>
+  <app-detalhe-livro *ngIf="livroSelecionado" [livro]="livroSelecionado"></app-detalhe-livro>
+
+  <app-lista-livros *ngIf="livros.length > 0"
+                    [livros]="livros"
+                    [selecionado]="livroSelecionado"
+                    (selecionar)="selecionarLivro($event)">
+  </app-lista-livros>
 </ion-content>

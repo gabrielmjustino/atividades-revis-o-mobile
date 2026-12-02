@@ -12,6 +12,7 @@ import { LivrosService } from '../../services/livros.service';
 export class HomePage {
 
   livros: Livro[] = [];
+  livroSelecionado: Livro | null = null;
 
   constructor(
     private livrosService: LivrosService,
@@ -22,7 +23,13 @@ export class HomePage {
   buscarLivros(): void {
     this.livrosService.buscarLivros().subscribe((dados) => {
       this.livros = dados;
+      this.livroSelecionado = null;
       this.cdr.markForCheck(); // atualiza a tela com a resposta da API
     });
+  }
+
+  /** Guarda o livro tocado na lista; o card usa esta mesma referência. */
+  selecionarLivro(livro: Livro): void {
+    this.livroSelecionado = livro;
   }
 }
