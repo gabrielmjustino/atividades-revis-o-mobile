@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component } from '@angular/core';
 import { Pokemon, PokemonService } from '../services/pokemon.service';
 
 @Component({
@@ -14,7 +14,10 @@ export class HomePage {
   carregando = false;
   erro = '';
 
-  constructor(private pokemonService: PokemonService) {}
+  constructor(
+    private pokemonService: PokemonService,
+    private cdr: ChangeDetectorRef
+  ) {}
 
   buscarPokemon(): void {
     const id = this.pokemonService.sortearId();
@@ -28,10 +31,12 @@ export class HomePage {
         this.pokemon = dados;
         this.pesoKg = this.pokemonService.converterPesoParaKg(dados.weight);
         this.carregando = false;
+        this.cdr.markForCheck(); // atualiza a tela com a resposta da API
       },
       error: () => {
         this.erro = 'Não foi possível carregar o Pokémon. Verifique sua conexão e tente novamente.';
         this.carregando = false;
+        this.cdr.markForCheck(); // atualiza a tela com a resposta da API
       }
     });
   }
