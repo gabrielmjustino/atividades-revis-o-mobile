@@ -5,9 +5,23 @@
 </ion-header>
 
 <ion-content [fullscreen]="true" class="ion-padding">
-  <ion-button expand="block" (click)="buscarLivros()">
+  <ion-button expand="block" [disabled]="carregando" (click)="buscarLivros()">
     Buscar Livros
   </ion-button>
+
+  <div class="status" *ngIf="carregando">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Buscando livros...</p>
+  </div>
+
+  <ion-card color="warning" *ngIf="erro && !carregando">
+    <ion-card-content>
+      <p>{{ erro }}</p>
+      <ion-button fill="outline" color="dark" size="small" (click)="buscarLivros()">
+        Tentar novamente
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
 
   <app-detalhe-livro *ngIf="livroSelecionado" [livro]="livroSelecionado"></app-detalhe-livro>
 
