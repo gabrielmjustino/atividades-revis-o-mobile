@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component } from '@angular/core';
+import { ChangeDetectorRef, Component, ElementRef, ViewChild } from '@angular/core';
 
 import { Livro } from '../../models/livro';
 import { LivrosService } from '../../services/livros.service';
@@ -15,6 +15,8 @@ export class HomePage {
   livroSelecionado: Livro | null = null;
   carregando = false;
   erro = '';
+
+  @ViewChild('detalhe') detalhe?: ElementRef<HTMLElement>;
 
   constructor(
     private livrosService: LivrosService,
@@ -45,5 +47,8 @@ export class HomePage {
   /** Guarda o livro tocado na lista; o card usa esta mesma referência. */
   selecionarLivro(livro: Livro): void {
     this.livroSelecionado = livro;
+
+    // Rola a tela até o card para que ele fique visível em telas pequenas
+    setTimeout(() => this.detalhe?.nativeElement.scrollIntoView({ behavior: 'smooth', block: 'start' }));
   }
 }

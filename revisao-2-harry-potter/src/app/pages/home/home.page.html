@@ -1,33 +1,46 @@
 <ion-header [translucent]="true">
-  <ion-toolbar>
+  <ion-toolbar class="toolbar-hp">
     <ion-title>Biblioteca Harry Potter</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true" class="ion-padding">
-  <ion-button expand="block" [disabled]="carregando" (click)="buscarLivros()">
-    Buscar Livros
-  </ion-button>
+  <div class="conteudo">
+    <p class="instrucao">Toque em <strong>Buscar Livros</strong> para carregar a saga e depois escolha um livro para ver os detalhes.</p>
 
-  <div class="status" *ngIf="carregando">
-    <ion-spinner name="crescent"></ion-spinner>
-    <p>Buscando livros...</p>
+    <ion-button class="botao-buscar" expand="block" [disabled]="carregando" (click)="buscarLivros()">
+      <ion-icon slot="start" name="book-outline"></ion-icon>
+      Buscar Livros
+    </ion-button>
+
+    <div class="status" *ngIf="carregando">
+      <ion-spinner name="crescent"></ion-spinner>
+      <p>Buscando livros...</p>
+    </div>
+
+    <ion-card class="card-erro" color="warning" *ngIf="erro && !carregando">
+      <ion-card-content>
+        <p>
+          <ion-icon name="alert-circle-outline"></ion-icon>
+          {{ erro }}
+        </p>
+        <ion-button fill="outline" color="dark" size="small" (click)="buscarLivros()">
+          <ion-icon slot="start" name="refresh-outline"></ion-icon>
+          Tentar novamente
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+
+    <div #detalhe>
+      <app-detalhe-livro *ngIf="livroSelecionado" [livro]="livroSelecionado"></app-detalhe-livro>
+    </div>
+
+    <ng-container *ngIf="livros.length > 0">
+      <p class="dica">{{ livros.length }} livros encontrados — toque em um para ver os detalhes:</p>
+      <app-lista-livros [livros]="livros"
+                        [selecionado]="livroSelecionado"
+                        (selecionar)="selecionarLivro($event)">
+      </app-lista-livros>
+    </ng-container>
   </div>
-
-  <ion-card color="warning" *ngIf="erro && !carregando">
-    <ion-card-content>
-      <p>{{ erro }}</p>
-      <ion-button fill="outline" color="dark" size="small" (click)="buscarLivros()">
-        Tentar novamente
-      </ion-button>
-    </ion-card-content>
-  </ion-card>
-
-  <app-detalhe-livro *ngIf="livroSelecionado" [livro]="livroSelecionado"></app-detalhe-livro>
-
-  <app-lista-livros *ngIf="livros.length > 0"
-                    [livros]="livros"
-                    [selecionado]="livroSelecionado"
-                    (selecionar)="selecionarLivro($event)">
-  </app-lista-livros>
 </ion-content>

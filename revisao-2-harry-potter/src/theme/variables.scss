@@ -1,2 +1,19 @@
 // For information on how to create your own theme, please refer to:
 // https://ionicframework.com/docs/theming/
+
+/* Cores da Biblioteca Harry Potter (inspiradas na Grifinória) */
+:root {
+  --cor-vinho: #740001;
+  --cor-dourado: #d3a625;
+}
+
+/* Cor de texto de destaque: vinho no tema claro, dourado no tema escuro */
+:root {
+  --cor-destaque: var(--cor-vinho);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --cor-destaque: var(--cor-dourado);
+  }
+}

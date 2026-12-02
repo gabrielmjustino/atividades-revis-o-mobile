@@ -1,0 +1,22 @@
+ion-list {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+ion-item {
+  --min-height: 64px;
+
+  h2 {
+    font-weight: 600;
+    white-space: normal;
+  }
+}
+
+ion-item.selecionado {
+  --background: rgba(211, 166, 37, 0.18); /* dourado suave */
+  --border-color: var(--cor-dourado);
+
+  h2 {
+    color: var(--cor-destaque);
+  }
+}
