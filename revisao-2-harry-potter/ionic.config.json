@@ -1,0 +1,7 @@
+{
+  "name": "revisao-2-harry-potter",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
