@@ -1,0 +1,8 @@
+<ion-list>
+  <ion-item *ngFor="let livro of livros">
+    <ion-label>
+      <h2>{{ livro.title }}</h2>
+      <p>{{ ano(livro) }}</p>
+    </ion-label>
+  </ion-item>
+</ion-list>
