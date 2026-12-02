@@ -1,0 +1,7 @@
+{
+  "name": "revisao-1-pokemon",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
