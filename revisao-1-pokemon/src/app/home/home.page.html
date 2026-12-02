@@ -5,5 +5,17 @@
 </ion-header>
 
 <ion-content [fullscreen]="true" class="ion-padding">
-  <p>Tela 1 — em construção.</p>
+  <ion-button expand="block" (click)="buscarPokemon()">
+    Buscar Pokémon
+  </ion-button>
+
+  <ion-card *ngIf="pokemon">
+    <ion-img [src]="pokemon.sprites.front_default" [alt]="pokemon.name"></ion-img>
+    <ion-card-header>
+      <ion-card-title>{{ pokemon.name }}</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      Peso: {{ pesoKg }} kg
+    </ion-card-content>
+  </ion-card>
 </ion-content>
